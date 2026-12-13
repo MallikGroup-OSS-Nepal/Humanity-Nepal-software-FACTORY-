@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humanity Nepal Software Company | Malik Group of Company</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { margin: 0; overflow-x: hidden; background-color: #050814; color: #f8fafc; }
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: auto; }
+        .content-layer { position: relative; z-index: 10; pointer-events: none; }
+        .interactive-card {
+            pointer-events: auto;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.78);
+        }
+        .interactive-element { pointer-events: auto; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050814; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(220, 20, 60, 0.45); }
+        }
+        .glow-badge { animation: pulseGlow 4s infinite ease-in-out; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-layer min-h-screen flex flex-col justify-between">
+        <!-- Header -->
+        <header class="interactive-element sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 via-indigo-600 to-blue-700 flex items-center justify-center shadow-lg border border-white/20 shrink-0">
+                        <i class="fa-solid fa-globe text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="font-display font-bold text-base sm:text-xl tracking-tight text-white">
+                                Humanity Nepal Software Company
+                            </h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                GDP FAIR PRICING • MIT CORE
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            A Division of <span class="text-indigo-400 font-semibold">Malik Group of Company</span> • Low-Cost Nepal &amp; Global PPP
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <div class="relative flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2 text-sm shadow-inner flex-1 sm:flex-initial sm:w-56">
+                        <i class="fa-solid fa-language text-indigo-400 mr-2 text-base shrink-0"></i>
+                        <select id="language-selector" aria-label="Select World Language" class="bg-transparent text-slate-200 font-medium focus:outline-none w-full cursor-pointer text-xs sm:text-sm"></select>
+                    </div>
+                    <button onclick="openHireModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap shadow-md">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span class="hidden md:inline" data-i18n="navHire">Hire Team</span>
+                    </button>
+                    <button onclick="openLicenseModal()" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5 text-xs font-medium whitespace-nowrap" title="View MIT License">
+                        <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                        <span class="hidden lg:inline">MIT License</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full space-y-12">
+
+            <!-- Hero -->
+            <section class="text-center max-w-4xl mx-auto space-y-6 pt-2">
+                <div class="interactive-element inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/40 text-xs sm:text-sm text-indigo-200 glow-badge">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span data-i18n="badge">GDP-Adjusted Global Pricing • Lowest Solidarity Rates for Nepal ($3+)</span>
+                </div>
+
+                <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-lg" data-i18n="heroTitle">
+                    Fair GDP-Based Global Software Built to Sustain &amp; Empower
+                </h2>
+
+                <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed" data-i18n="heroSubtitle">
+                    Humanity Nepal Software Company (Malik Group of Company) scales software pricing by each country’s GDP—keeping Nepal ultra-affordable ($3+) while charging sustainable commercial rates in higher-GDP markets.
+                </p>
+
+                <div class="interactive-element flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                    <a href="#studio" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-rose-600 hover:from-indigo-500 hover:to-rose-500 text-white font-semibold shadow-xl shadow-indigo-950/50 transition transform hover:-translate-y-0.5 flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span id="hero-cta-price" data-i18n="ctaBuild">Build Software ($3 Nepal / $19 Global)</span>
+                    </a>
+                    <button onclick="openHireModal()" class="px-6 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold shadow-lg transition flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-handshake"></i>
+                        <span data-i18n="ctaHire">Hire Malik Group Dev Team</span>
+                    </button>
+                    <button onclick="openCatalogModal()" class="px-5 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 transition flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-osi text-emerald-400"></i>
+                        <span data-i18n="ctaOpenSource">Templates &amp; MIT Preview</span>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-400 pt-1">
+                    <i class="fa-solid fa-hand-pointer mr-1 text-indigo-400"></i>
+                    <span data-i18n="dragHint">Drag or touch anywhere in the background to rotate the 3D Humanity Earth Network</span>
+                </p>
+            </section>
+
+            <!-- Software Studio -->
+            <section id="studio" class="interactive-card rounded-3xl p-5 sm:p-8 lg:p-10">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 pb-6 border-b border-white/10">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-earth-asia"></i>
+                            <span data-i18n="studioTag">GDP-Adjusted Software Studio</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="studioTitle">
+                            Configure, Price by Country GDP &amp; Launch
+                        </h3>
+                        <!-- Country / GDP Selector -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <label for="gdp-region-selector" class="text-xs text-slate-300 font-medium">
+                                <i class="fa-solid fa-scale-unbalanced text-emerald-400 mr-1"></i>Country / GDP Economy:
+                            </label>
+                            <select id="gdp-region-selector" class="bg-slate-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                                <option value="nepal">🇳🇵 Nepal — Low Domestic Tier (85% Off)</option>
+                                <option value="developing">🌏 Developing / Low-GDP Nations (60% Off)</option>
+                                <option value="emerging">🌎 Emerging Economies (35% Off)</option>
+                                <option value="global">🌍 High-Income Global — USA / UAE / EU / UK (Standard)</option>
+                            </select>
+                            <span id="gdp-badge" class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/35 text-rose-200 text-[11px] font-bold">
+                                85% Nepal Solidarity Discount
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-2xl border border-emerald-500/35 w-full lg:w-auto justify-between lg:justify-end">
+                        <div class="text-left lg:text-right">
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wide" data-i18n="totalCheckoutLabel">Total Checkout</div>
+                            <div class="text-xl font-bold text-emerald-400" id="selected-price-display">$3.00 USD <span class="text-xs font-normal text-slate-400">(NPR ~405)</span></div>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+                            <i class="fa-brands fa-paypal text-sky-400 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-200 mb-2" data-i18n="labelType">1. Select Software Tier</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="software-types">
+                                <button type="button" data-tier="starter" data-type="Starter Web App / Landing Page" class="type-btn active text-left p-3.5 rounded-xl border border-indigo-500 bg-indigo-500/20 text-white transition">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold text-sm"><i class="fa-solid fa-window-maximize mr-1.5 text-indigo-400"></i>Starter Web App</span>
+                                        <span class="tier-price text-xs font-bold text-emerald-400">$3</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-300 mt-1">Landing Page / Commercial Build</div>
+                                </button>
+                                <button type="button" data-tier="pwa" data-type="Mobile PWA (iOS / Android Ready)" class="type-btn text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-slate-500 transition">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold text-sm"><i class="fa-solid fa-mobile-screen mr-1.5 text-rose-400"></i>Mobile PWA</span>
+                                        <span class="tier-price text-xs font-bold text-emerald-400">$5</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1">Installable iOS &amp; Android App</div>
+                                </button>
+                                <button type="button" data-tier="ai" data-type="AI & Automation Agent System" class="type-btn text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-slate-500 transition">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold text-sm"><i class="fa-solid fa-robot mr-1.5 text-emerald-400"></i>AI &amp; Automation</span>
+                                        <span class="tier-price text-xs font-bold text-emerald-400">$8</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1">Workflow &amp; Smart AI Agent</div>
+                                </button>
+                                <button type="button" data-tier="enterprise" data-type="Enterprise / Custom SaaS Suite" class="type-btn text-left p-3.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-slate-500 transition">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold text-sm"><i class="fa-solid fa-building mr-1.5 text-amber-400"></i>Enterprise SaaS</span>
+                                        <span class="tier-price text-xs font-bold text-emerald-400">$15</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-1">Full Suite + Priority Custom</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="project-name" class="block text-sm font-medium text-slate-200 mb-1.5" data-i18n="labelName">2. Project / Business Name</label>
+                            <input type="text" id="project-name" placeholder="e.g., AgroNepal Portal, Malik Commerce SaaS..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label for="project-desc" class="block text-sm font-medium text-slate-200 mb-1.5" data-i18n="labelDesc">3. Describe Features &amp; Goals (Any Language)</label>
+                            <textarea id="project-desc" rows="3" placeholder="Describe your customers, features, dashboard, or workflow in Nepali, English, Hindi, Arabic, Spanish, or any language..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 text-sm"></textarea>
+                        </div>
+
+                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+                            <div class="flex justify-between items-center text-xs font-medium text-slate-300 mb-2">
+                                <span data-i18n="labelBudget">4. Budget / Sponsor Slider:</span>
+                                <span id="slider-val" class="text-emerald-400 font-bold">$3.00 USD</span>
+                            </div>
+                            <input type="range" id="contribution-slider" min="3" max="500" step="1" value="3" class="w-full accent-indigo-500 cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                                <span id="slider-min-label">$3 (Min)</span>
+                                <span>$150 (Growth)</span>
+                                <span>$500+ (Global Patron)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400" data-i18n="addonsTitle">5. Pro Deployment &amp; White-Label Add-Ons</span>
+                                <span id="addons-subtotal" class="text-xs font-mono text-slate-400">+$0</span>
+                            </div>
+
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 cursor-pointer transition">
+                                <input type="checkbox" class="addon-checkbox mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer" data-addon="deploy" data-label="Custom Domain & Vercel/GitHub Deployment">
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-xs sm:text-sm font-medium text-white">
+                                        <span>Custom Domain &amp; Vercel/GitHub Deployment</span>
+                                        <span class="addon-price text-emerald-400 font-bold ml-2">+$2</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">Live SSL hosting, DNS setup &amp; repository deployment.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 cursor-pointer transition">
+                                <input type="checkbox" class="addon-checkbox mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer" data-addon="whitelabel" data-label="White-Label Commercial Rights & Branding Removal">
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-xs sm:text-sm font-medium text-white">
+                                        <span>White-Label Commercial Rights &amp; Branding Removal</span>
+                                        <span class="addon-price text-emerald-400 font-bold ml-2">+$4</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">Rebrand 100% under your company for client resale.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 cursor-pointer transition">
+                                <input type="checkbox" class="addon-checkbox mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer" data-addon="i18n" data-label="Multi-Language Pack Setup">
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-xs sm:text-sm font-medium text-white">
+                                        <span>Multi-Language Pack Setup</span>
+                                        <span class="addon-price text-emerald-400 font-bold ml-2">+$2</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">Pre-configured global localization &amp; RTL support.</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="space-y-2.5 pt-1">
+                            <a id="paypal-checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold shadow-lg shadow-sky-950/50 transition flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-paypal text-lg"></i>
+                                <span id="paypal-btn-text">Pay $3.00 USD via PayPal (nirajmallik143@gmail.com)</span>
+                            </a>
+
+                            <button type="button" onclick="copyPayPalEmail()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy text-sky-400"></i>
+                                <span>Copy PayPal Email: nirajmallik143@gmail.com</span>
+                            </button>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                <button type="button" id="generate-btn" onclick="generateSoftware('commercial')" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-indigo-600 to-rose-600 hover:opacity-95 text-white font-bold shadow-lg transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span data-i18n="btnGenerate">Build Commercial Package</span>
+                                </button>
+                                <button type="button" onclick="generateSoftware('opensource-preview')" class="py-3 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-semibold transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+                                    <i class="fa-brands fa-osi"></i>
+                                    <span data-i18n="btnPreviewMIT">Open-Source MIT Starter Preview</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Output -->
+                    <div class="lg:col-span-7 flex flex-col space-y-4">
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                            <div class="space-y-1 text-xs">
+                                <div class="text-slate-400">Region: <span id="summary-region" class="text-emerald-300 font-semibold">Nepal — Low Domestic Tier</span> • Tier: <span id="summary-arch" class="text-white font-semibold">Starter Web App / Landing Page</span></div>
+                                <div class="text-slate-400">Base Budget: <span id="summary-base" class="text-indigo-300 font-semibold">$3.00</span> • Pro Add-Ons: <span id="summary-addons" class="text-emerald-300 font-semibold">$0.00</span></div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                                <i class="fa-solid fa-shield-check mr-1"></i>PPP Fair Pricing Active
+                            </span>
+                        </div>
+
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex items-center justify-between bg-slate-950 px-4 py-3 rounded-t-2xl border border-slate-800 border-b-0">
+                                <div class="flex items-center gap-2 overflow-hidden">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500 shrink-0"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
+                                    <span class="text-xs font-mono text-slate-400 ml-2 truncate" id="output-filename">malik-gdp-starter.html</span>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button onclick="copyGeneratedCode()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">
+                                        <i class="fa-regular fa-copy"></i><span id="copy-text">Copy</span>
+                                    </button>
+                                    <button onclick="downloadGeneratedCode()" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-download"></i><span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="code-output-container" class="relative flex-1 bg-slate-950/95 rounded-b-2xl border border-slate-800 p-4 font-mono text-xs sm:text-sm text-emerald-300 overflow-auto max-h-[500px] min-h-[380px]">
+                                <div id="loading-overlay" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center z-20 p-6 text-center">
+                                    <div class="w-12 h-12 border-4 border-indigo-500 border-t-rose-500 rounded-full animate-spin mb-4"></div>
+                                    <p class="text-white font-semibold text-base">Architecting Your Software Package...</p>
+                                    <p class="text-slate-400 text-xs mt-1">©2026 Nirajmallik@-hub • Humanity Nepal Software Company</p>
+                                </div>
+<pre id="code-display" class="whitespace-pre-wrap leading-relaxed">/**
+ * ============================================================================
+ * HUMANITY NEPAL SOFTWARE COMPANY — Malik Group of Company
+ * GDP-Adjusted Fair Pricing Engine + MIT Open-Source Core
+ * Copyright (c) 2026 Niraj Malik @ Hub (©2026 Nirajmallik@-hub | nirajmallik143-hub)
+ * ============================================================================
+ */
+
+export class HumanityGDPStudio {
+    constructor(region = "nepal") {
+        this.company = "Humanity Nepal Software Company";
+        this.parentGroup = "Malik Group of Company";
+        this.paypalCheckout = "nirajmallik143@gmail.com";
+        this.region = region; // Nepal gets 85% solidarity discount ($3+ tiers)
+    }
+
+    launch() {
+        return { status: "READY", copyright: "©2026 Nirajmallik@-hub" };
+    }
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Custom Hire Banner -->
+            <section class="interactive-card rounded-3xl p-6 sm:p-8 border border-indigo-500/35 bg-gradient-to-br from-slate-900/90 via-indigo-950/60 to-slate-900/90">
+                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span data-i18n="hireTag">Dedicated Engineering &amp; Retainers</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="hireTitle">
+                            Hire Malik Group for Custom Full-Stack Development
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="hireDesc">
+                            Need a tailored SaaS platform, e-commerce system, or AI workflow? Deposit rates automatically adapt to your country’s GDP—starting at just $15 in Nepal or $99 in high-income markets.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                        <button onclick="openHireModal()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-600 hover:opacity-95 text-white font-bold shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="hire-banner-btn" data-i18n="hireBtn">Request Custom Build ($15+ Nepal / $99+ Global)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Three Pillars -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="interactive-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 text-xl">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h4 class="font-display text-lg font-bold text-white" data-i18n="pillar1Title">GDP-Adjusted Fair Access</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="pillar1Desc">
+                        Nepal receives our lowest solidarity rate (85% off, starting at $3 / ~NPR 405) while high-income nations pay full sustainable commercial rates ($19–$500+).
+                    </p>
+                </div>
+
+                <div class="interactive-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h4 class="font-display text-lg font-bold text-white" data-i18n="pillar2Title">Every World Language</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="pillar2Desc">
+                        Switch across world languages including Nepali, English, Hindi, Arabic (full RTL), Spanish, Mandarin, French, and Japanese.
+                    </p>
+                </div>
+
+                <div class="interactive-card rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                        <i class="fa-brands fa-osi"></i>
+                    </div>
+                    <h4 class="font-display text-lg font-bold text-white" data-i18n="pillar3Title">MIT Core + Commercial Upsells</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="pillar3Desc">
+                        Test our Open-Source MIT Starter Preview freely, or unlock commercial builds, deployment, and white-label rights via PayPal.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="interactive-element border-t border-white/10 bg-slate-950/90 backdrop-blur-xl mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <div class="text-center md:text-left space-y-1">
+                    <p class="text-white font-semibold">Humanity Nepal Software Company — <span class="text-indigo-400">Malik Group of Company</span></p>
+                    <p>GDP Fair-Priced Studio &amp; MIT Core • <button onclick="openLicenseModal()" class="text-emerald-400 underline hover:text-emerald-300">MIT License</button> • PayPal: <button onclick="copyPayPalEmail()" class="text-sky-400 hover:underline">nirajmallik143@gmail.com</button></p>
+                </div>
+                <div class="text-center md:text-right space-y-1">
+                    <p class="font-mono text-slate-200">&copy;2026 Nirajmallik@-hub • Niraj Malik @ Hub (nirajmallik143-hub)</p>
+                    <p class="text-xs text-slate-500">All Rights Granted Freely Under MIT Open Source Terms</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-slate-900 border border-indigo-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0"></i>
+        <div class="text-xs sm:text-sm font-medium" id="toast-message">Notification</div>
+    </div>
+
+    <!-- MIT License Modal -->
+    <div id="license-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-display text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-amber-400"></i> MIT License</h3>
+                <button onclick="closeModal('license-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 font-mono text-xs text-slate-300 space-y-3 leading-relaxed max-h-80 overflow-y-auto">
+                <p class="text-emerald-400 font-bold">MIT License</p>
+                <p class="text-white font-semibold">Copyright (c) 2026 Niraj Malik @ Hub (&copy;2026 Nirajmallik@-hub / nirajmallik143-hub)</p>
+                <p>Humanity Nepal Software Company (under Malik Group of Company)</p>
+                <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+                <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+                <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+            </div>
+            <div class="flex justify-end"><button onclick="closeModal('license-modal')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Templates Modal -->
+    <div id="catalog-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-white">Blueprints &amp; MIT Starter</h3>
+                    <p class="text-xs text-slate-400">Prices below reflect your active GDP country tier</p>
+                </div>
+                <button onclick="closeModal('catalog-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-96 overflow-y-auto" id="template-cards">
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-indigo-500 cursor-pointer transition" onclick="loadTemplate('Global Agency & Portfolio Pro', 'starter', 'Starter Web App / Landing Page', 'High-converting business website with booking inquiry, services showcase, and multilingual SEO.')">
+                    <div class="flex justify-between items-center mb-1"><span class="tpl-price text-xs font-bold text-emerald-400" data-tier="starter">$3.00</span><span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-300">Starter Web</span></div>
+                    <h4 class="font-bold text-white text-sm">Global Agency &amp; Portfolio Pro</h4>
+                    <p class="text-xs text-slate-400 mt-1">Conversion-ready landing page for businesses and consultants.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-indigo-500 cursor-pointer transition" onclick="loadTemplate('Malik Mobile Commerce PWA', 'pwa', 'Mobile PWA (iOS / Android Ready)', 'Installable iOS and Android storefront PWA with offline catalog caching and PayPal order links.')">
+                    <div class="flex justify-between items-center mb-1"><span class="tpl-price text-xs font-bold text-emerald-400" data-tier="pwa">$5.00</span><span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-300">Mobile PWA</span></div>
+                    <h4 class="font-bold text-white text-sm">Malik Mobile Commerce PWA</h4>
+                    <p class="text-xs text-slate-400 mt-1">Cross-platform installable store for local &amp; global sellers.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-indigo-500 cursor-pointer transition" onclick="loadTemplate('Smart Support & Lead AI Agent', 'ai', 'AI & Automation Agent System', '24/7 multilingual AI customer support & lead qualification bot with webhook automation.')">
+                    <div class="flex justify-between items-center mb-1"><span class="tpl-price text-xs font-bold text-emerald-400" data-tier="ai">$8.00</span><span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-300">AI System</span></div>
+                    <h4 class="font-bold text-white text-sm">Smart Support &amp; Lead AI Agent</h4>
+                    <p class="text-xs text-slate-400 mt-1">Automate inquiries, booking, and global customer chat.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-indigo-500 cursor-pointer transition" onclick="loadTemplate('Multi-Tenant SaaS Control Suite', 'enterprise', 'Enterprise / Custom SaaS Suite', 'Full SaaS subscription dashboard with team roles, billing metrics, and white-label theming.')">
+                    <div class="flex justify-between items-center mb-1"><span class="tpl-price text-xs font-bold text-emerald-400" data-tier="enterprise">$15.00</span><span class="text-[10px] px-2 py-0.5 bg-slate-800 rounded text-slate-300">SaaS Suite</span></div>
+                    <h4 class="font-bold text-white text-sm">Multi-Tenant SaaS Control Suite</h4>
+                    <p class="text-xs text-slate-400 mt-1">Complete SaaS architecture ready for scale.</p>
+                </div>
+            </div>
+            <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">Want to test code output first?</span>
+                <button onclick="closeModal('catalog-modal'); generateSoftware('opensource-preview');" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
+                    <i class="fa-brands fa-osi mr-1.5"></i>Run Open-Source MIT Starter Preview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hire Modal -->
+    <div id="hire-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="font-display text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-briefcase text-indigo-400"></i> Hire Malik Group of Company</h3>
+                    <p class="text-xs text-slate-400" id="hire-modal-sub">GDP-Adjusted Retainer Deposit • PayPal Checkout</p>
+                </div>
+                <button onclick="closeModal('hire-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="hire-name" class="block text-xs font-medium text-slate-300 mb-1">Your Name / Company</label>
+                        <input type="text" id="hire-name" placeholder="e.g., Himalayan Ventures" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label for="hire-email" class="block text-xs font-medium text-slate-300 mb-1">Your Contact Email</label>
+                        <input type="email" id="hire-email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Select Upfront Project Deposit (Scaled to Active GDP Tier)</label>
+                    <div class="grid grid-cols-3 gap-2" id="hire-tiers">
+                        <button type="button" data-hire-tier="mvp" class="hire-tier-btn active p-2.5 rounded-xl border border-indigo-500 bg-indigo-500/20 text-white text-center transition"><div class="hire-tier-price font-bold text-sm">$15</div><div class="text-[10px] text-slate-300">MVP Kickoff</div></button>
+                        <button type="button" data-hire-tier="sprint" class="hire-tier-btn p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500 text-center transition"><div class="hire-tier-price font-bold text-sm">$39</div><div class="text-[10px] text-slate-400">Full-Stack Sprint</div></button>
+                        <button type="button" data-hire-tier="retainer" class="hire-tier-btn p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500 text-center transition"><div class="hire-tier-price font-bold text-sm">$79</div><div class="text-[10px] text-slate-400">Dedicated Retainer</div></button>
+                    </div>
+                </div>
+                <div>
+                    <label for="hire-scope" class="block text-xs font-medium text-slate-300 mb-1">Custom Project Scope &amp; Requirements</label>
+                    <textarea id="hire-scope" rows="3" placeholder="Tell us about your custom SaaS, web platform, API integrations, timeline, and business goals..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                </div>
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between text-xs">
+                    <span class="text-slate-400">PayPal Recipient: <strong class="text-sky-400">nirajmallik143@gmail.com</strong></span>
+                    <button type="button" onclick="copyPayPalEmail()" class="text-indigo-400 hover:text-indigo-300 font-semibold">Copy Email</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <a id="hire-paypal-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-paypal"></i>
+                        <span id="hire-paypal-text">Pay $15.00 Deposit via PayPal</span>
+                    </a>
+                    <button type="button" onclick="submitHireBrief()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i><span>Email Brief</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. THREE.JS 3D GLOBAL NETWORK (©2026 Nirajmallik@-hub)
+        let scene, camera, renderer, globeGroup, particles, ring1, ring2;
+        let isDragging = false, previousMousePosition = { x: 0, y: 0 }, targetRotation = { x: 0.2, y: 0 };
+
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050814, 0.0018);
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = window.innerWidth < 768 ? 34 : 26;
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            globeGroup = new THREE.Group();
+            scene.add(globeGroup);
+
+            globeGroup.add(new THREE.Mesh(
+                new THREE.SphereGeometry(9.5, 42, 42),
+                new THREE.MeshBasicMaterial({ color: 0x4f46e5, wireframe: true, transparent: true, opacity: 0.22 })
+            ));
+            globeGroup.add(new THREE.Mesh(
+                new THREE.SphereGeometry(9.2, 32, 32),
+                new THREE.MeshBasicMaterial({ color: 0x070b1e, transparent: true, opacity: 0.85 })
+            ));
+
+            const nodeCount = 900, nodeGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(nodeCount * 3), colors = new Float32Array(nodeCount * 3);
+            const c1 = new THREE.Color(0xDC143C), c2 = new THREE.Color(0x6366f1), c3 = new THREE.Color(0x10b981);
+            for (let i = 0; i < nodeCount; i++) {
+                const phi = Math.acos(-1 + (2 * i) / nodeCount), theta = Math.sqrt(nodeCount * Math.PI) * phi, r = 9.65;
+                positions[i * 3] = r * Math.cos(theta) * Math.sin(phi);
+                positions[i * 3 + 1] = r * Math.sin(theta) * Math.sin(phi);
+                positions[i * 3 + 2] = r * Math.cos(phi);
+                const c = i % 3 === 0 ? c1 : (i % 3 === 1 ? c2 : c3);
+                colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+            }
+            nodeGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            nodeGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            globeGroup.add(new THREE.Points(nodeGeo, new THREE.PointsMaterial({ size: 0.22, vertexColors: true, transparent: true, opacity: 0.9 })));
+
+            // Kathmandu Beacon
+            const lat = 27.7172 * (Math.PI / 180), lon = 85.3240 * (Math.PI / 180), bR = 9.8;
+            const nepalBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff2a55 }));
+            nepalBeacon.position.set(-bR * Math.cos(lat) * Math.cos(lon), bR * Math.sin(lat), bR * Math.cos(lat) * Math.sin(lon));
+            globeGroup.add(nepalBeacon);
+
+            ring1 = new THREE.Mesh(new THREE.RingGeometry(12.2, 12.32, 96), new THREE.MeshBasicMaterial({ color: 0x6366f1, side: THREE.DoubleSide, transparent: true, opacity: 0.35 }));
+            ring1.rotation.x = Math.PI / 2.4; ring1.rotation.y = 0.25;
+            globeGroup.add(ring1);
+
+            ring2 = new THREE.Mesh(new THREE.RingGeometry(14.0, 14.08, 96), new THREE.MeshBasicMaterial({ color: 0xDC143C, side: THREE.DoubleSide, transparent: true, opacity: 0.28 }));
+            ring2.rotation.x = -Math.PI / 3; ring2.rotation.y = -0.35;
+            globeGroup.add(ring2);
+
+            const starGeo = new THREE.BufferGeometry(), starPos = new Float32Array(1600 * 3);
+            for (let i = 0; i < starPos.length; i++) starPos[i] = (Math.random() - 0.5) * 160;
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            particles = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xc7d2fe, size: 0.16, transparent: true, opacity: 0.7 }));
+            scene.add(particles);
+
+            canvas.addEventListener('mousedown', (e) => { isDragging = true; previousMousePosition = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                targetRotation.y += (e.clientX - previousMousePosition.x) * 0.005;
+                targetRotation.x += (e.clientY - previousMousePosition.y) * 0.005;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) { isDragging = true; previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }
+            }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                targetRotation.y += (e.touches[0].clientX - previousMousePosition.x) * 0.006;
+                targetRotation.x += (e.touches[0].clientY - previousMousePosition.y) * 0.006;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.position.z = window.innerWidth < 768 ? 34 : 26;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!isDragging) targetRotation.y += 0.0022;
+            globeGroup.rotation.y += (targetRotation.y - globeGroup.rotation.y) * 0.08;
+            globeGroup.rotation.x += (targetRotation.x - globeGroup.rotation.x) * 0.08;
+            ring1.rotation.z += 0.0015; ring2.rotation.z -= 0.0012; particles.rotation.y -= 0.0004;
+            renderer.render(scene, camera);
+        }
+
+        // 2. UNIVERSAL LANGUAGE ENGINE + RTL
+        const WORLD_LANGUAGES = [
+            { code: "en", name: "English (Global)" }, { code: "ne", name: "नेपाली (Nepali - Nepal)" },
+            { code: "hi", name: "हिन्दी (Hindi)" }, { code: "es", name: "Español (Spanish)" },
+            { code: "ar", name: "العربية (Arabic)" }, { code: "zh", name: "中文 (Chinese Mandarin)" },
+            { code: "fr", name: "Français (French)" }, { code: "bn", name: "বাংলা (Bengali)" },
+            { code: "pt", name: "Português (Portuguese)" }, { code: "ru", name: "Русский (Russian)" },
+            { code: "ja", name: "日本語 (Japanese)" }, { code: "de", name: "Deutsch (German)" },
+            { code: "ko", name: "한국어 (Korean)" }, { code: "sw", name: "Kiswahili (Swahili)" },
+            { code: "tr", name: "Türkçe (Turkish)" }, { code: "vi", name: "Tiếng Việt (Vietnamese)" },
+            { code: "it", name: "Italiano (Italian)" }, { code: "th", name: "ไทย (Thai)" },
+            { code: "ta", name: "தமிழ் (Tamil)" }, { code: "te", name: "తెలుగు (Telugu)" },
+            { code: "mr", name: "मराठी (Marathi)" }, { code: "ur", name: "اردو (Urdu)" },
+            { code: "fa", name: "فارسی (Persian)" }, { code: "id", name: "Bahasa Indonesia" },
+            { code: "ms", name: "Bahasa Melayu" }, { code: "pl", name: "Polski (Polish)" },
+            { code: "uk", name: "Українська (Ukrainian)" }, { code: "nl", name: "Nederlands (Dutch)" },
+            { code: "el", name: "Ελληνικά (Greek)" }, { code: "sv", name: "Svenska (Swedish)" },
+            { code: "new", name: "नेपाल भाषा (Newari)" }, { code: "mai", name: "मैथिली (Maithili)" },
+            { code: "bho", name: "भोजपुरी (Bhojpuri)" }, { code: "bo", name: "བོད་སྐད་ (Tibetan)" },
+            { code: "am", name: "አማርኛ (Amharic)" }, { code: "yo", name: "Yorùbá (Yoruba)" },
+            { code: "ha", name: "Hausa" }, { code: "zu", name: "isiZulu (Zulu)" },
+            { code: "tl", name: "Tagalog (Filipino)" }, { code: "my", name: "မြန်မာစာ (Burmese)" },
+            { code: "km", name: "ភាសាខ្មែរ (Khmer)" }, { code: "si", name: "සිංහල (Sinhala)" },
+            { code: "he", name: "עברית (Hebrew)" }, { code: "ro", name: "Română (Romanian)" },
+            { code: "hu", name: "Magyar (Hungarian)" }, { code: "cs", name: "Čeština (Czech)" },
+            { code: "fi", name: "Suomi (Finnish)" }, { code: "no", name: "Norsk (Norwegian)" },
+            { code: "da", name: "Dansk (Danish)" }
+        ];
+
+        const BUILTIN_TRANSLATIONS = {
+            en: {
+                navHire: "Hire Team",
+                badge: "GDP-Adjusted Global Pricing • Lowest Solidarity Rates for Nepal ($3+)",
+                heroTitle: "Fair GDP-Based Global Software Built to Sustain & Empower",
+                heroSubtitle: "Humanity Nepal Software Company (Malik Group of Company) scales software pricing by each country’s GDP—keeping Nepal ultra-affordable ($3+) while charging sustainable commercial rates in higher-GDP markets.",
+                ctaBuild: "Build Software ($3 Nepal / $19 Global)",
+                ctaHire: "Hire Malik Group Dev Team",
+                ctaOpenSource: "Templates & MIT Preview",
+                dragHint: "Drag or touch anywhere in the background to rotate the 3D Humanity Earth Network",
+                studioTag: "GDP-Adjusted Software Studio",
+                studioTitle: "Configure, Price by Country GDP & Launch",
+                totalCheckoutLabel: "Total Checkout",
+                labelType: "1. Select Software Tier",
+                labelName: "2. Project / Business Name",
+                labelDesc: "3. Describe Features & Goals (Any Language)",
+                labelBudget: "4. Budget / Sponsor Slider:",
+                addonsTitle: "5. Pro Deployment & White-Label Add-Ons",
+                btnGenerate: "Build Commercial Package",
+                btnPreviewMIT: "Open-Source MIT Starter Preview",
+                hireTag: "Dedicated Engineering & Retainers",
+                hireTitle: "Hire Malik Group for Custom Full-Stack Development",
+                hireDesc: "Need a tailored SaaS platform, e-commerce system, or AI workflow? Deposit rates automatically adapt to your country’s GDP—starting at just $15 in Nepal or $99 in high-income markets.",
+                hireBtn: "Request Custom Build",
+                pillar1Title: "GDP-Adjusted Fair Access",
+                pillar1Desc: "Nepal receives our lowest solidarity rate (85% off, starting at $3 / ~NPR 405) while high-income nations pay full sustainable commercial rates ($19–$500+).",
+                pillar2Title: "Every World Language",
+                pillar2Desc: "Switch across world languages including Nepali, English, Hindi, Arabic (full RTL), Spanish, Mandarin, French, and Japanese.",
+                pillar3Title: "MIT Core + Commercial Upsells",
+                pillar3Desc: "Test our Open-Source MIT Starter Preview freely, or unlock commercial builds, deployment, and white-label rights via PayPal."
+            },
+            ne: {
+                navHire: "टिम हायर गर्नुहोस्",
+                badge: "GDP अनुसार मूल्य • नेपालका लागि सबैभन्दा सस्तो ($3+ बाट सुरु)",
+                heroTitle: "देशको GDP अनुसार उचित मूल्यमा विश्वस्तरीय सफ्टवेयर",
+                heroSubtitle: "मालिक ग्रुप अफ कम्पनी अन्तर्गतको ह्युमानिटी नेपाल सफ्टवेयर कम्पनीले नेपालका लागि विशेष न्यून शुल्क ($3+ / रु. ४०५ बाट) र उच्च GDP देशहरूका लागि व्यावसायिक शुल्कमा सफ्टवेयर प्रदान गर्दछ।",
+                ctaBuild: "सफ्टवेयर बनाउनुहोस् ($3 नेपाल / $19 विश्व)",
+                ctaHire: "कस्टम डेभलपमेन्ट टिम हायर गर्नुहोस्",
+                ctaOpenSource: "टेम्प्लेट र MIT प्रिभ्यु",
+                dragHint: "3D पृथ्वी नेटवर्क घुमाउन पृष्ठभूमिमा जहाँसुकै छुनुहोस् वा तान्नुहोस्",
+                studioTag: "GDP-समायोजित सफ्टवेयर स्टुडियो",
+                studioTitle: "आफ्नो देशको GDP अनुसार मूल्य र निर्माण छान्नुहोस्",
+                totalCheckoutLabel: "कुल चेकआउट",
+                labelType: "१. सफ्टवेयर टियर छान्नुहोस्",
+                labelName: "२. प्रोजेक्ट / व्यवसायको नाम",
+                labelDesc: "३. फिचर र लक्ष्य वर्णन गर्नुहोस् (कुनै पनि भाषामा)",
+                labelBudget: "४. बजेट / स्पोन्सर स्लाइडर:",
+                addonsTitle: "५. प्रो डिप्लोयमेन्ट र ह्वाइट-लेबल एड-अनहरू",
+                btnGenerate: "व्यावसायिक प्याकेज बनाउनुहोस्",
+                btnPreviewMIT: "ओपन-सोर्स MIT स्टार्टर प्रिभ्यु",
+                hireTag: "डेडिकेटेड इन्जिनियरिङ",
+                hireTitle: "कस्टम फुल-स्ट्याक विकासका लागि मालिक ग्रुप हायर गर्नुहोस्",
+                hireDesc: "डिपोजिट दर तपाईंको देशको GDP अनुसार स्वतः तय हुन्छ—नेपालमा मात्र $15 बाट सुरु।",
+                hireBtn: "कस्टम बिल्ड अनुरोध गर्नुहोस्",
+                pillar1Title: "GDP अनुसार न्यायपूर्ण पहुँच",
+                pillar1Desc: "नेपालका लागि ८५% छुट ($3 / रु. ४०५ बाट), र विकसित देशहरूका लागि दिगो व्यावसायिक दर।",
+                pillar2Title: "विश्वका हरेक भाषा",
+                pillar2Desc: "नेपाली, अंग्रेजी, हिन्दी, अरबी (RTL), स्पेनिस लगायत भाषाहरूमा।",
+                pillar3Title: "MIT कोर + व्यावसायिक सेवा",
+                pillar3Desc: "ओपन-सोर्स प्रिभ्यु निःशुल्क हेर्नुहोस् वा PayPal बाट डिप्लोयमेन्ट लिनुहोस्।"
+            },
+            hi: {
+                navHire: "टीम हायर करें",
+                badge: "GDP-आधारित मूल्य निर्धारण • नेपाल के लिए सबसे कम दर ($3+)",
+                heroTitle: "GDP के अनुसार निष्पक्ष वैश्विक सॉफ़्टवेयर",
+                heroSubtitle: "ह्यूमैनिटी नेपाल सॉफ़्टवेयर कंपनी (मलिक ग्रुप) प्रत्येक देश की GDP के अनुसार मूल्य तय करती है—नेपाल के लिए $3+ से शुरू।",
+                ctaBuild: "सॉफ़्टवेयर बनाएं ($3 नेपाल / $19 ग्लोबल)",
+                ctaHire: "मलिक ग्रुप डेव टीम हायर करें",
+                ctaOpenSource: "टेम्प्लेट और MIT प्रिव्यू",
+                dragHint: "3D पृथ्वी नेटवर्क घुमाने के लिए कहीं भी खींचें या स्पर्श करें",
+                studioTag: "GDP-आधारित सॉफ़्टवेयर स्टूडियो",
+                studioTitle: "अपने देश के GDP अनुसार कॉन्फ़िगर और लॉन्च करें",
+                totalCheckoutLabel: "कुल चेकआउट",
+                labelType: "1. सॉफ़्टवेयर टियर चुनें",
+                labelName: "2. प्रोजेक्ट / व्यवसाय का नाम",
+                labelDesc: "3. फ़ीचर्स और लक्ष्य बताएं (किसी भी भाषा में)",
+                labelBudget: "4. बजट / स्पॉन्सर स्लाइडर:",
+                addonsTitle: "5. प्रो डिप्लॉयमेंट और व्हाइट-लेबल एड-ऑन",
+                btnGenerate: "कमर्शियल पैकेज बनाएं",
+                btnPreviewMIT: "ओपन-सोर्स MIT स्टार्टर प्रिव्यू",
+                hireTag: "डेडिकेटेड इंजीनियरिंग",
+                hireTitle: "कस्टम फुल-स्टैक डेवलपमेंट के लिए मलिक ग्रुप को हायर करें",
+                hireDesc: "डिपोजिट दरें आपकी GDP के अनुसार स्वतः समायोजित होती हैं।",
+                hireBtn: "कस्टम बिल्ड अनुरोध",
+                pillar1Title: "GDP के अनुसार न्यायसंगत पहुंच",
+                pillar1Desc: "नेपाल में 85% छूट ($3+) और उच्च-GDP बाजारों में मानक व्यावसायिक दरें।",
+                pillar2Title: "दुनिया की हर भाषा",
+                pillar2Desc: "नेपाली, हिंदी, अंग्रेजी, अरबी (RTL), स्पेनिश और अन्य भाषाओं में।",
+                pillar3Title: "MIT कोर + कमर्शियल अपसेल",
+                pillar3Desc: "MIT प्रिव्यू मुफ्त में आज़माएं या PayPal से पूर्ण बिल्ड अनलॉक करें।"
+            },
+            es: {
+                navHire: "Contratar",
+                badge: "Precios Ajustados por PIB • Tarifa Solidaria en Nepal ($3+)",
+                heroTitle: "Software Global Justo Ajustado al PIB",
+                heroSubtitle: "Humanity Nepal Software Company (Malik Group) adapta los precios según el PIB de cada país: desde $3 en Nepal hasta $19+ global.",
+                ctaBuild: "Crear Software ($3 Nepal / $19 Global)",
+                ctaHire: "Contratar Equipo Malik Group",
+                ctaOpenSource: "Plantillas y Vista MIT",
+                dragHint: "Arrastra o toca el fondo para rotar la Red Global 3D",
+                studioTag: "Estudio Ajustado por PIB",
+                studioTitle: "Configura, Cotiza por PIB y Lanza",
+                totalCheckoutLabel: "Total a Pagar",
+                labelType: "1. Selecciona Nivel",
+                labelName: "2. Nombre del Proyecto",
+                labelDesc: "3. Describe Funciones (Cualquier Idioma)",
+                labelBudget: "4. Presupuesto / Patrocinio:",
+                addonsTitle: "5. Complementos Pro y Marca Blanca",
+                btnGenerate: "Generar Paquete Comercial",
+                btnPreviewMIT: "Vista Previa Open-Source MIT",
+                hireTag: "Ingeniería Dedicada",
+                hireTitle: "Contrata a Malik Group para Desarrollo Full-Stack",
+                hireDesc: "Los depósitos se adaptan automáticamente al PIB de tu país.",
+                hireBtn: "Solicitar Proyecto",
+                pillar1Title: "Acceso Justo por PIB",
+                pillar1Desc: "85% de descuento solidario en Nepal ($3+) y tarifas comerciales estándar en economías altas.",
+                pillar2Title: "Todos los Idiomas",
+                pillar2Desc: "Incluye soporte RTL completo y localización global.",
+                pillar3Title: "Núcleo MIT + Marca Blanca",
+                pillar3Desc: "Prueba gratis con vista MIT o desbloquea despliegue comercial vía PayPal."
+            },
+            ar: {
+                navHire: "وظّف الفريق",
+                badge: "تسعير عادل حسب الناتج المحلي • أقل تكلفة لنيبال ($3+)",
+                heroTitle: "برمجيات عالمية عادلة مسعّرة حسب اقتصاد كل دولة",
+                heroSubtitle: "تكيّف شركة هيومانيتي نيبال (مجموعة مالك) الأسعار حسب الناتج المحلي الإجمالي—بدءاً من 3 دولارات في نيبال.",
+                ctaBuild: "أنشئ برنامجاً ($3 نيبال / $19 عالمي)",
+                ctaHire: "وظّف فريق تطوير مجموعة مالك",
+                ctaOpenSource: "القوالب ومعاينة MIT",
+                dragHint: "اسحب أو المس الخلفية لتدوير الشبكة ثلاثية الأبعاد",
+                studioTag: "استوديو التسعير حسب الناتج المحلي",
+                studioTitle: "خصّص وسعّر حسب اقتصاد بلدك",
+                totalCheckoutLabel: "الإجمالي",
+                labelType: "1. اختر فئة البرمجيات",
+                labelName: "2. اسم المشروع / الشركة",
+                labelDesc: "3. صف الميزات (بأي لغة)",
+                labelBudget: "4. الميزانية:",
+                addonsTitle: "5. إضافات النشر والعلامة البيضاء",
+                btnGenerate: "إنشاء الحزمة التجارية",
+                btnPreviewMIT: "معاينة البداية مفتوحة المصدر MIT",
+                hireTag: "هندسة مخصصة",
+                hireTitle: "وظّف مجموعة مالك للتطوير المتكامل",
+                hireDesc: "تتكيف قيمة العربون تلقائياً حسب اقتصاد بلدك.",
+                hireBtn: "اطلب بناءً مخصصاً",
+                pillar1Title: "وصول عادل حسب الناتج المحلي",
+                pillar1Desc: "خصم تضامني 85% لنيبال ($3+) وأسعار تجارية مستدامة للدول ذات الدخل المرتفع.",
+                pillar2Title: "جميع لغات العالم",
+                pillar2Desc: "دعم كامل للغة العربية (RTL) وأكثر من 115 لغة.",
+                pillar3Title: "نواة MIT + حقوق العلامة البيضاء",
+                pillar3Desc: "جرّب المعاينة مجاناً أو ادفع عبر PayPal."
+            }
+        };
+
+        let currentLangName = "English (Global)";
+        function initLanguageSelector() {
+            const selector = document.getElementById('language-selector');
+            WORLD_LANGUAGES.forEach(lang => {
+                const opt = document.createElement('option');
+                opt.value = lang.code; opt.textContent = lang.name; opt.className = "bg-slate-900 text-white";
+                selector.appendChild(opt);
+            });
+            selector.addEventListener('change', (e) => {
+                const code = e.target.value;
+                const obj = WORLD_LANGUAGES.find(l => l.code === code);
+                currentLangName = obj ? obj.name : code;
+                document.documentElement.dir = ['ar', 'ur', 'fa', 'he'].includes(code) ? 'rtl' : 'ltr';
+                if (BUILTIN_TRANSLATIONS[code]) {
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const k = el.getAttribute('data-i18n');
+                        if (BUILTIN_TRANSLATIONS[code][k]) el.textContent = BUILTIN_TRANSLATIONS[code][k];
+                    });
+                }
+                showToast(`Language switched to ${currentLangName}`);
+            });
+        }
+
+        // 3. GDP-BASED PRICING ENGINE (NEPAL LOW SOLIDARITY TIER + GLOBAL PPP)
+        const PAYPAL_EMAIL = "nirajmallik143@gmail.com";
+        const USD_TO_NPR = 135;
+
+        const GDP_PROFILES = {
+            nepal: {
+                label: "Nepal — Low Domestic Tier",
+                badge: "85% Nepal Solidarity Discount",
+                tiers: { starter: 3, pwa: 5, ai: 8, enterprise: 15 },
+                addons: { deploy: 2, whitelabel: 4, i18n: 2 },
+                hire: { mvp: 15, sprint: 39, retainer: 79 }
+            },
+            developing: {
+                label: "Developing / Low-GDP Nations",
+                badge: "60% Developing GDP Discount",
+                tiers: { starter: 8, pwa: 12, ai: 19, enterprise: 39 },
+                addons: { deploy: 6, whitelabel: 10, i18n: 4 },
+                hire: { mvp: 39, sprint: 99, retainer: 199 }
+            },
+            emerging: {
+                label: "Emerging Economies",
+                badge: "35% Emerging GDP Discount",
+                tiers: { starter: 12, pwa: 19, ai: 32, enterprise: 65 },
+                addons: { deploy: 10, whitelabel: 16, i18n: 7 },
+                hire: { mvp: 65, sprint: 165, retainer: 325 }
+            },
+            global: {
+                label: "High-Income Global (USA/UAE/EU)",
+                badge: "100% Standard Global Rate",
+                tiers: { starter: 19, pwa: 29, ai: 49, enterprise: 99 },
+                addons: { deploy: 15, whitelabel: 25, i18n: 10 },
+                hire: { mvp: 99, sprint: 250, retainer: 500 }
+            }
+        };
+
+        let activeRegion = "nepal";
+        let selectedTierKey = "starter";
+        let selectedType = "Starter Web App / Landing Page";
+        let baseBudget = 3, addonsTotal = 0, selectedAddons = [];
+        let selectedHireKey = "mvp", hireDepositAmount = 15;
+
+        function applyGDPRegion(regionKey, resetSliderToTier = true) {
+            activeRegion = regionKey;
+            const profile = GDP_PROFILES[regionKey];
+            document.getElementById('gdp-badge').textContent = profile.badge;
+            document.getElementById('summary-region').textContent = profile.label;
+
+            // Update tier buttons
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                const key = btn.getAttribute('data-tier');
+                btn.querySelector('.tier-price').textContent = `$${profile.tiers[key]}`;
+            });
+
+            // Update template modal cards
+            document.querySelectorAll('.tpl-price').forEach(el => {
+                const key = el.getAttribute('data-tier');
+                el.textContent = `$${profile.tiers[key].toFixed(2)}`;
+            });
+
+            // Update add-on labels
+            document.querySelectorAll('.addon-checkbox').forEach(cb => {
+                const key = cb.getAttribute('data-addon');
+                cb.parentElement.querySelector('.addon-price').textContent = `+$${profile.addons[key]}`;
+            });
+
+            // Update hire deposit buttons
+            document.querySelectorAll('.hire-tier-btn').forEach(btn => {
+                const key = btn.getAttribute('data-hire-tier');
+                btn.querySelector('.hire-tier-price').textContent = `$${profile.hire[key]}`;
+            });
+            hireDepositAmount = profile.hire[selectedHireKey];
+            document.getElementById('hire-banner-btn').textContent = `Request Custom Build ($${profile.hire.mvp}+ Deposit)`;
+            updateHirePayPalUrl();
+
+            // Update slider min & value
+            const slider = document.getElementById('contribution-slider');
+            slider.min = profile.tiers.starter;
+            document.getElementById('slider-min-label').textContent = `$${profile.tiers.starter} (Min)`;
+            if (resetSliderToTier) {
+                slider.value = profile.tiers[selectedTierKey];
+            }
+            recalculateTotal();
+        }
+
+        function recalculateTotal() {
+            const profile = GDP_PROFILES[activeRegion];
+            baseBudget = parseInt(document.getElementById('contribution-slider').value, 10) || profile.tiers.starter;
+            addonsTotal = 0;
+            selectedAddons = [];
+
+            document.querySelectorAll('.addon-checkbox:checked').forEach(cb => {
+                const key = cb.getAttribute('data-addon');
+                const price = profile.addons[key];
+                addonsTotal += price;
+                selectedAddons.push(`${cb.getAttribute('data-label')} (+$${price})`);
+            });
+
+            const grandTotal = baseBudget + addonsTotal;
+            const nprApprox = (grandTotal * USD_TO_NPR).toLocaleString();
+            document.getElementById('slider-val').textContent = baseBudget >= 500 ? `$${baseBudget}.00+ USD` : `$${baseBudget}.00 USD`;
+            document.getElementById('addons-subtotal').textContent = `+$${addonsTotal}`;
+            document.getElementById('selected-price-display').innerHTML = `$${grandTotal.toFixed(2)} USD <span class="text-xs font-normal text-slate-400">(NPR ~${nprApprox})</span>`;
+            document.getElementById('summary-arch').textContent = selectedType;
+            document.getElementById('summary-base').textContent = `$${baseBudget.toFixed(2)}`;
+            document.getElementById('summary-addons').textContent = `$${addonsTotal.toFixed(2)}`;
+
+            const projectTitle = document.getElementById('project-name').value.trim() || "Custom Software";
+            const addonsText = selectedAddons.length ? ` | Add-Ons: ${selectedAddons.join(', ')}` : "";
+            const itemName = `[${profile.label}] ${selectedType} - ${projectTitle}${addonsText}`;
+            document.getElementById('paypal-checkout-btn').href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(itemName)}&amount=${grandTotal.toFixed(2)}&currency_code=USD&no_shipping=1`;
+            document.getElementById('paypal-btn-text').textContent = `Pay $${grandTotal.toFixed(2)} USD via PayPal (${PAYPAL_EMAIL})`;
+        }
+
+        document.getElementById('gdp-region-selector').addEventListener('change', (e) => {
+            applyGDPRegion(e.target.value, true);
+            showToast(`Pricing updated to: ${GDP_PROFILES[e.target.value].label}`);
+        });
+
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.type-btn').forEach(b => {
+                    b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                    b.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                btn.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+                selectedTierKey = btn.getAttribute('data-tier');
+                selectedType = btn.getAttribute('data-type');
+                document.getElementById('contribution-slider').value = GDP_PROFILES[activeRegion].tiers[selectedTierKey];
+                recalculateTotal();
+            });
+        });
+
+        document.getElementById('contribution-slider').addEventListener('input', recalculateTotal);
+        document.getElementById('project-name').addEventListener('input', recalculateTotal);
+        document.querySelectorAll('.addon-checkbox').forEach(cb => cb.addEventListener('change', recalculateTotal));
+
+        function loadTemplate(name, tierKey, type, desc) {
+            document.getElementById('project-name').value = name;
+            document.getElementById('project-desc').value = desc;
+            selectedTierKey = tierKey;
+            selectedType = type;
+            document.getElementById('contribution-slider').value = GDP_PROFILES[activeRegion].tiers[tierKey];
+            document.querySelectorAll('.type-btn').forEach(b => {
+                const match = b.getAttribute('data-tier') === tierKey;
+                b.classList.toggle('active', match); b.classList.toggle('border-indigo-500', match);
+                b.classList.toggle('bg-indigo-500/20', match); b.classList.toggle('text-white', match);
+                b.classList.toggle('border-slate-700', !match); b.classList.toggle('bg-slate-900/70', !match);
+                b.classList.toggle('text-slate-300', !match);
+            });
+            recalculateTotal();
+            closeModal('catalog-modal');
+            document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Loaded "${name}" (${GDP_PROFILES[activeRegion].label})`);
+        }
+
+        // 4. HIRE RETAINER
+        function updateHirePayPalUrl() {
+            const profile = GDP_PROFILES[activeRegion];
+            hireDepositAmount = profile.hire[selectedHireKey];
+            const clientName = document.getElementById('hire-name').value.trim() || "Client";
+            const itemName = `[${profile.label}] Malik Group Full-Stack Deposit - ${clientName}`;
+            document.getElementById('hire-paypal-btn').href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(itemName)}&amount=${hireDepositAmount.toFixed(2)}&currency_code=USD&no_shipping=1`;
+            document.getElementById('hire-paypal-text').textContent = `Pay $${hireDepositAmount.toFixed(2)} Deposit via PayPal`;
+        }
+
+        document.querySelectorAll('.hire-tier-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hire-tier-btn').forEach(b => {
+                    b.classList.remove('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                    b.classList.add('border-slate-700', 'bg-slate-950', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-indigo-500', 'bg-indigo-500/20', 'text-white');
+                btn.classList.remove('border-slate-700', 'bg-slate-950', 'text-slate-300');
+                selectedHireKey = btn.getAttribute('data-hire-tier');
+                updateHirePayPalUrl();
+            });
+        });
+        document.getElementById('hire-name').addEventListener('input', updateHirePayPalUrl);
+
+        function openHireModal() {
+            updateHirePayPalUrl();
+            document.getElementById('hire-modal').classList.remove('hidden');
+        }
+
+        function submitHireBrief() {
+            const name = document.getElementById('hire-name').value.trim() || "Prospective Client";
+            const email = document.getElementById('hire-email').value.trim() || "Not provided";
+            const scope = document.getElementById('hire-scope').value.trim() || "Custom full-stack software build";
+            const subject = `Custom Build Request ($${hireDepositAmount} ${GDP_PROFILES[activeRegion].label}) - ${name}`;
+            const body = `Hello Malik Group / Humanity Nepal Software Company,\n\nClient: ${name}\nEmail: ${email}\nGDP Region: ${GDP_PROFILES[activeRegion].label}\nDeposit Tier: $${hireDepositAmount}.00 USD (PayPal: ${PAYPAL_EMAIL})\n\nScope:\n${scope}\n`;
+            window.location.href = `mailto:${PAYPAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast(`Opening email brief to ${PAYPAL_EMAIL}...`);
+        }
+
+        // 5. SINGLE-FILE GENERATOR
+        function generateSoftware(mode = 'commercial') {
+            const nameInput = document.getElementById('project-name').value.trim() || (mode === 'opensource-preview' ? "HumanityMITStarter" : "MalikGDPApp");
+            const descInput = document.getElementById('project-desc').value.trim() || "A scalable, modern, multilingual software solution engineered for global users.";
+            const loadingOverlay = document.getElementById('loading-overlay');
+            const codeDisplay = document.getElementById('code-display');
+            const fileNameEl = document.getElementById('output-filename');
+
+            const totalOrder = baseBudget + addonsTotal;
+            const profile = GDP_PROFILES[activeRegion];
+            const slug = nameInput.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            fileNameEl.textContent = mode === 'opensource-preview' ? `${slug}-mit-preview.html` : `${slug}-${activeRegion}.html`;
+            loadingOverlay.classList.remove('hidden');
+
+            const isWhiteLabel = selectedAddons.some(a => a.includes('White-Label'));
+            const licenseNote = isWhiteLabel && mode === 'commercial'
+                ? `Commercial White-Label License | Issued via Malik Group of Company (PayPal: ${PAYPAL_EMAIL})`
+                : `MIT License | Copyright (c) 2026 Niraj Malik @ Hub (©2026 Nirajmallik@-hub / nirajmallik143-hub)`;
+
+            const addonsHtml = selectedAddons.length
+                ? `<ul class="text-xs text-emerald-300 space-y-1 list-disc list-inside">${selectedAddons.map(a => `<li>${a}</li>`).join('')}</ul>`
+                : `<p class="text-xs text-slate-400">Standard Package (${profile.label})</p>`;
+
+            const footerCredits = isWhiteLabel && mode === 'commercial'
+                ? `${nameInput} — Commercial White-Label Edition`
+                : `Powered by Humanity Nepal Software Company (Malik Group of Company) • ©2026 Nirajmallik@-hub`;
+
+            setTimeout(() => {
+                codeDisplay.textContent = `<!--
+  ${licenseNote}
+  Project: ${nameInput} (${selectedType})
+  GDP Tier: ${profile.label}
+  Mode: ${mode === 'opensource-preview' ? 'Open-Source MIT Starter Preview' : `Commercial Package ($${totalOrder}.00 USD)`}
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${nameInput} | ${selectedType}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6">
+  <main class="max-w-2xl w-full bg-slate-900 border border-indigo-500/40 rounded-3xl p-8 space-y-5 shadow-2xl">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider text-emerald-300">
+        ${mode === 'opensource-preview' ? 'MIT Open-Source Starter Preview' : `${profile.label} • $${totalOrder}.00 USD`}
+      </span>
+      <span class="text-xs text-slate-400">${selectedType}</span>
+    </div>
+    <h1 class="text-3xl font-bold tracking-tight">${nameInput}</h1>
+    <p class="text-slate-300 text-sm leading-relaxed">${descInput}</p>
+    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2">
+      <div class="text-xs font-semibold text-indigo-300 uppercase">Configuration (${currentLangName})</div>
+      ${addonsHtml}
+    </div>
+    <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+      <span>${footerCredits}</span>
+      <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(nameInput)}&amount=${totalOrder.toFixed(2)}&currency_code=USD" target="_blank" class="text-sky-400 hover:underline font-semibold">
+        PayPal Checkout ($${totalOrder}.00 USD)
+      </a>
+    </div>
+  </main>
+</body>
+</html>`;
+                loadingOverlay.classList.add('hidden');
+                showToast(mode === 'opensource-preview'
+                    ? `MIT Starter Preview ready for "${nameInput}"!`
+                    : `Package ready ($${totalOrder}.00 USD • ${profile.label})!`);
+            }, 300);
+        }
+
+        // 6. HELPERS & AUTO-DETECT NEPAL TIMEZONE
+        function copyTextFallback(text) {
+            if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+            const t = document.createElement('textarea');
+            t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            return Promise.resolve();
+        }
+        function copyPayPalEmail() { copyTextFallback(PAYPAL_EMAIL).then(() => showToast(`PayPal email copied: ${PAYPAL_EMAIL}`)); }
+        function copyGeneratedCode() {
+            copyTextFallback(document.getElementById('code-display').textContent).then(() => {
+                document.getElementById('copy-text').textContent = "Copied!";
+                showToast("Code copied to clipboard!");
+                setTimeout(() => { document.getElementById('copy-text').textContent = "Copy"; }, 2000);
+            });
+        }
+        function downloadGeneratedCode() {
+            const code = document.getElementById('code-display').textContent;
+            const filename = document.getElementById('output-filename').textContent.split(' ')[0];
+            const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            showToast(`Downloaded ${filename}`);
+        }
+        function openLicenseModal() { document.getElementById('license-modal').classList.remove('hidden'); }
+        function openCatalogModal() { document.getElementById('catalog-modal').classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        window.onload = function () {
+            init3DBackground();
+            animate3D();
+            initLanguageSelector();
+
+            // Auto-detect Nepal or Global GDP default
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            const defaultRegion = tz.includes("Kathmandu") ? "nepal" : (tz.includes("Dubai") || tz.includes("America") || tz.includes("Europe") ? "global" : "nepal");
+            document.getElementById('gdp-region-selector').value = defaultRegion;
+            applyGDPRegion(defaultRegion, true);
+        };
+    </script>
+</body>
+</html>
