@@ -1,0 +1,12 @@
+{
+  "name": "Humanity Nepal Software FACTORY",
+  "short_name": "Humanity Nepal",
+  "description": "Commercial & Open-Source Global Software Studio by Mallik Group.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "orientation": "portrait-primary",
+  "icons": []
+}
